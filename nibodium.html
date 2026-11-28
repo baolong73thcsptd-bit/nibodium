@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niobium (Nb) - Nguyên Tố Số 41 | Bách Khoa Hóa Học</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phông chữ Inter và JetBrains Mono từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#070a13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hiệu ứng ánh kim ngũ sắc đặc trưng của Niobium khi điện phân (Anodized Niobium) */
+        .iridescent-border {
+            position: relative;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(10, 15, 30, 0.95));
+            border-radius: 1.25rem;
+        }
+        .iridescent-border::before {
+            content: "";
+            position: absolute;
+            inset: -1.5px;
+            border-radius: 1.35rem;
+            padding: 1.5px;
+            background: linear-gradient(120deg, #06b6d4, #8b5cf6, #ec4899, #eab308, #06b6d4);
+            background-size: 300% 300%;
+            animation: gradientFlow 8s ease infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hiệu ứng phát sáng kim loại */
+        .metallic-sheen {
+            background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.08) 100%);
+        }
+
+        /* Tùy chỉnh thanh trượt điện áp */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #94a3b8 0%, #eab308 15%, #a855f7 30%, #2563eb 45%, #06b6d4 60%, #84cc16 75%, #ec4899 90%, #14b8a6 100%);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #0f172a;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+            margin-top: -7px;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+    <!-- Hiệu ứng nền ánh sáng mờ -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-purple-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Thanh điều hướng cố định -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 via-purple-500 to-amber-400 p-[1.5px]">
+                    <div class="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center font-mono font-bold text-white group-hover:bg-slate-900 transition">
+                        Nb
+                    </div>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-white">Niobium <span class="text-slate-400 font-normal text-sm hidden sm:inline">| Nguyên tố 41</span></span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#mo-hinh-nguyen-tu" class="hover:text-cyan-400 transition">Mô hình nguyên tử</a>
+                <a href="#tinh-chat" class="hover:text-cyan-400 transition">Tính chất</a>
+                <a href="#mo-phong-mau" class="hover:text-purple-400 transition">Hiệu ứng màu</a>
+                <a href="#lich-su" class="hover:text-amber-400 transition">Lịch sử</a>
+                <a href="#ung-dung" class="hover:text-cyan-400 transition">Ứng dụng</a>
+                <a href="#su-that" class="hover:text-pink-400 transition">Sự thật thú vị</a>
+            </nav>
+
+            <!-- Nút Menu Mobile -->
+            <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800/70 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile thả xuống -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-4 py-3 space-y-2 text-sm">
+            <a href="#mo-hinh-nguyen-tu" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Mô hình nguyên tử Nb (3D/2D)</a>
+            <a href="#tinh-chat" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Tính chất vật lý & hóa học</a>
+            <a href="#mo-phong-mau" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Mô phỏng đổi màu Anodizing</a>
+            <a href="#lich-su" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Lịch sử khám phá</a>
+            <a href="#ung-dung" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Ứng dụng thực tiễn</a>
+            <a href="#su-that" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Sự thật thú vị</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20 sm:space-y-28">
+
+        <!-- 1. HERO SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    Kim loại chuyển tiếp • Nhóm VB • Chu kỳ 5
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                    Niobium <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-amber-300">(Nb)</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    Là một kim loại chuyển tiếp mềm, dễ uốn, có màu xám trắng ánh kim và sở hữu khả năng <strong class="text-white font-semibold">siêu dẫn điện</strong> tuyệt vời ở nhiệt độ cực thấp. Từ động cơ tên lửa vũ trụ, máy quét cộng hưởng từ (MRI) cho đến trang sức đổi màu không cần thuốc nhuộm, Niobium là vật liệu chiến lược không thể thiếu của công nghệ hiện đại.
+                </p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="#ung-dung" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition">
+                        Khám phá ứng dụng
+                    </a>
+                    <a href="#mo-phong-mau" class="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-medium text-sm transition">
+                        Thử nghiệm đổi màu điện phân
+                    </a>
+                </div>
+            </div>
+
+            <!-- Thẻ ô nguyên tố tuần hoàn -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="iridescent-border w-full max-w-xs sm:max-w-sm p-7 sm:p-8 shadow-2xl">
+                    <div class="flex justify-between items-start font-mono">
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase block">Số hiệu nguyên tử</span>
+                            <span class="text-4xl sm:text-5xl font-bold text-cyan-400">41</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 uppercase block">Nguyên tử khối</span>
+                            <span class="text-xl sm:text-2xl font-semibold text-slate-200">92,906 u</span>
+                        </div>
+                    </div>
+
+                    <div class="my-8 text-center">
+                        <div class="text-7xl sm:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-500 select-none">
+                            Nb
+                        </div>
+                        <div class="text-xl font-bold text-white mt-2">Niobium</div>
+                        <div class="text-xs text-purple-300 font-medium mt-1">Kim loại chuyển tiếp</div>
+                    </div>
+
+                    <!-- Phân bố lớp electron -->
+                    <div class="pt-4 border-t border-slate-800/90 space-y-2">
+                        <div class="flex justify-between text-xs text-slate-400 font-mono">
+                            <span>Cấu hình e:</span>
+                            <span class="text-amber-300 font-semibold">[Kr] 4d⁴ 5s¹</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400 font-mono">
+                            <span>Lớp vỏ electron:</span>
+                            <span class="text-slate-200">2, 8, 18, 12, 1</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400 font-mono">
+                            <span>Trạng thái (20°C):</span>
+                            <span class="text-emerald-400">Rắn (Solid)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.5 MÔ HÌNH NGUYÊN TỬ NIOBIUM (Nb) TƯƠNG TÁC 3D / 2D -->
+        <section id="mo-hinh-nguyen-tu" class="scroll-mt-24">
+            <div class="p-6 sm:p-8 lg:p-10 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl space-y-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Mô phỏng cấu trúc hạt nhân & quỹ đạo</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Mô hình Nguyên tử Niobium (Nb)</h2>
+                        <p class="text-sm text-slate-300 max-w-2xl">
+                            Trực quan hóa hạt nhân gồm <strong class="text-rose-400">41 proton</strong>, <strong class="text-blue-400">52 neutron</strong> (đồng vị bền ⁹³Nb) cùng <strong class="text-cyan-300">41 electron</strong> chuyển động trên 5 lớp vỏ quỹ đạo (2, 8, 18, 12, 1). Kéo chuột hoặc vuốt để xoay góc nhìn, cuộn chuột để phóng to/thu nhỏ.
+                        </p>
+                    </div>
+
+                    <!-- Thanh công cụ điều khiển chế độ -->
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+                            <button type="button" id="btn-mode-3d" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition">
+                                Quỹ đạo 3D
+                            </button>
+                            <button type="button" id="btn-mode-2d" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+                                Sơ đồ Bohr 2D
+                            </button>
+                        </div>
+                        <button type="button" id="btn-toggle-play" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+                            <span id="play-icon">⏸</span>
+                            <span id="play-text">Tạm dừng</span>
+                        </button>
+                        <button type="button" id="btn-reset-view" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white transition" title="Đặt lại góc nhìn">
+                            Đặt lại
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Khung vẽ Canvas mô hình nguyên tử -->
+                    <div class="lg:col-span-8 relative rounded-2xl bg-slate-950 border border-slate-800/90 overflow-hidden h-[360px] sm:h-[440px] select-none">
+                        <canvas id="atom-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+                        <!-- Nhãn thông tin góc trên trái -->
+                        <div class="absolute top-3 left-3 pointer-events-none flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm border border-slate-800 text-[11px] font-mono text-slate-300">
+                                ⁹³Nb • Z = 41
+                            </span>
+                            <span id="view-badge" class="px-2.5 py-1 rounded-lg bg-cyan-500/10 backdrop-blur-sm border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
+                                Chế độ 3D • Kéo để xoay
+                            </span>
+                        </div>
+
+                        <!-- Chú thích hạt nhân góc dưới trái -->
+                        <div class="absolute bottom-3 left-3 pointer-events-none flex items-center gap-3 px-3 py-1.5 rounded-lg bg-slate-900/80 backdrop-blur-sm border border-slate-800 text-[11px] text-slate-300">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>41 Proton</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400 inline-block"></span>52 Neutron</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span>41 Electron</span>
+                        </div>
+
+                        <!-- Nút Zoom nhanh góc dưới phải -->
+                        <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
+                            <button type="button" id="btn-zoom-out" aria-label="Thu nhỏ" class="w-8 h-8 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono font-bold flex items-center justify-center transition">−</button>
+                            <button type="button" id="btn-zoom-in" aria-label="Phóng to" class="w-8 h-8 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono font-bold flex items-center justify-center transition">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng điều khiển & Chi tiết từng lớp vỏ electron K, L, M, N, O -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-white uppercase tracking-wider">Phân bố 5 lớp vỏ Electron</h3>
+                            <button type="button" id="btn-all-shells" class="text-xs text-cyan-400 hover:text-cyan-300 font-medium">Hiển thị tất cả</button>
+                        </div>
+
+                        <div class="space-y-2" id="shell-list">
+                            <button type="button" data-shell="0" class="shell-item w-full text-left p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800/80 border border-slate-800 transition flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center border border-cyan-500/30">K</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Lớp 1 (n = 1)</div>
+                                        <div class="text-[11px] font-mono text-slate-400">Phân lớp: 1s²</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-cyan-400">2 e⁻</span>
+                            </button>
+
+                            <button type="button" data-shell="1" class="shell-item w-full text-left p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800/80 border border-slate-800 transition flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 font-mono font-bold text-xs flex items-center justify-center border border-sky-500/30">L</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Lớp 2 (n = 2)</div>
+                                        <div class="text-[11px] font-mono text-slate-400">Phân lớp: 2s² 2p⁶</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-sky-400">8 e⁻</span>
+                            </button>
+
+                            <button type="button" data-shell="2" class="shell-item w-full text-left p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800/80 border border-slate-800 transition flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 font-mono font-bold text-xs flex items-center justify-center border border-purple-500/30">M</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Lớp 3 (n = 3)</div>
+                                        <div class="text-[11px] font-mono text-slate-400">Phân lớp: 3s² 3p⁶ 3d¹⁰</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-purple-400">18 e⁻</span>
+                            </button>
+
+                            <button type="button" data-shell="3" class="shell-item w-full text-left p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800/80 border border-slate-800 transition flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-pink-500/20 text-pink-300 font-mono font-bold text-xs flex items-center justify-center border border-pink-500/30">N</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Lớp 4 (n = 4)</div>
+                                        <div class="text-[11px] font-mono text-slate-400">Phân lớp: 4s² 4p⁶ 4d⁴</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-pink-400">12 e⁻</span>
+                            </button>
+
+                            <button type="button" data-shell="4" class="shell-item w-full text-left p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800/80 border border-slate-800 transition flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 font-mono font-bold text-xs flex items-center justify-center border border-amber-500/30">O</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Lớp 5 • Hóa trị (n = 5)</div>
+                                        <div class="text-[11px] font-mono text-slate-400">Phân lớp: 5s¹</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-amber-400">1 e⁻</span>
+                            </button>
+                        </div>
+
+                        <!-- Bảng chi tiết lớp đang chọn -->
+                        <div id="shell-detail-box" class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            Nhấp vào từng lớp vỏ <strong class="text-white">K, L, M, N, O</strong> ở trên để làm nổi bật quỹ đạo chuyển động của các electron thuộc lớp đó.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TÍNH CHẤT VẬT LÝ & HÓA HỌC -->
+        <section id="tinh-chat" class="space-y-8 scroll-mt-24">
+            <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                    <span class="w-8 h-1 rounded-full bg-cyan-400"></span>
+                    Tính chất Vật lý & Hóa học
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                    Niobium có nhiều đặc tính tương đồng với người anh em Tantalum (Ta) nằm ngay bên dưới nó trong bảng tuần hoàn, nổi bật với khả năng chịu nhiệt và chống ăn mòn vượt trội.
+                </p>
+            </div>
+
+            <!-- Lưới thông số kỹ thuật -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition">
+                    <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Điểm nóng chảy</div>
+                    <div class="text-2xl sm:text-3xl font-mono font-bold text-amber-400 mt-2">2.477 °C</div>
+                    <div class="text-xs text-slate-500 mt-1">2.750 K • Cao thứ 7 trong các nguyên tố</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition">
+                    <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Điểm sôi</div>
+                    <div class="text-2xl sm:text-3xl font-mono font-bold text-rose-400 mt-2">4.744 °C</div>
+                    <div class="text-xs text-slate-500 mt-1">5.017 K • Bền vững ở nhiệt độ cực cao</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition">
+                    <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Khối lượng riêng</div>
+                    <div class="text-2xl sm:text-3xl font-mono font-bold text-cyan-400 mt-2">8,57 g/cm³</div>
+                    <div class="text-xs text-slate-500 mt-1">Nhẹ nhất trong nhóm kim loại chịu lửa</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition">
+                    <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Cấu trúc tinh thể</div>
+                    <div class="text-xl sm:text-2xl font-bold text-purple-400 mt-2">Lập phương tâm khối</div>
+                    <div class="text-xs text-slate-500 mt-1">Ký hiệu: BCC (Body-Centered Cubic)</div>
+                </div>
+            </div>
+
+            <!-- Chi tiết đặc tính nổi bật -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Siêu dẫn điện tự nhiên</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Ở áp suất khí quyển, Niobium trở thành chất siêu dẫn ở nhiệt độ tới hạn <strong class="text-cyan-300">9,25 K (-263,9 °C)</strong> — cao nhất trong số tất cả các nguyên tố hóa học tinh khiết. Khi hợp kim hóa với Titanium (NbTi) hoặc Thiếc (Nb₃Sn), khả năng siêu dẫn còn mạnh mẽ hơn nhiều.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Lớp oxit thụ động bền bỉ</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Khi tiếp xúc với không khí ở nhiệt độ phòng, Niobium ngay lập tức tạo ra một lớp màng oxit (<span class="font-mono text-purple-300">Nb₂O₅</span>) cực mỏng giúp bảo vệ kim loại bên trong khỏi sự ăn mòn của hầu hết các loại axit vô cơ và hữu cơ.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Trạng thái oxy hóa & Tính dẻo</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Số oxy hóa phổ biến và bền vững nhất của Niobium là <strong class="text-amber-300">+5</strong> (như trong Nb₂O₅, NbCl₅), ngoài ra còn có +4, +3 và +2. Ở dạng tinh khiết, Niobium mềm như đồng, dễ gia công nguội mà không cần ủ nhiệt.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TƯƠNG TÁC: MÔ PHỎNG ĐỔI MÀU ĐIỆN PHÂN (ANODIZING) -->
+        <section id="mo-phong-mau" class="scroll-mt-24">
+            <div class="p-6 sm:p-8 lg:p-10 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl space-y-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Thí nghiệm tương tác</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Hiệu ứng Đổi Màu Điện Phân (Anodizing)</h2>
+                        <p class="text-sm text-slate-300 max-w-2xl">
+                            Không cần sơn hay thuốc nhuộm, khi cho dòng điện một chiều đi qua thanh Niobium trong dung dịch điện phân, độ dày lớp oxit <span class="font-mono text-cyan-300">Nb₂O₅</span> thay đổi làm giao thoa ánh sáng, tạo ra dải màu ngũ sắc rực rỡ. Hãy kéo thanh trượt điện áp để quan sát!
+                        </p>
+                    </div>
+                    <div class="font-mono text-right bg-slate-950 px-4 py-2.5 rounded-xl border border-slate-800 shrink-0">
+                        <span class="text-xs text-slate-400 block">Điện áp đặt vào</span>
+                        <span id="voltage-display" class="text-2xl sm:text-3xl font-bold text-cyan-400">45 V</span>
+                    </div>
+                </div>
+
+                <!-- Khu vực trực quan hóa thanh kim loại Niobium -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-950 border border-slate-800/90">
+                        <!-- Thanh kim loại mô phỏng -->
+                        <div id="niobium-bar" class="w-full max-w-md h-32 sm:h-40 rounded-2xl shadow-2xl metallic-sheen flex flex-col items-center justify-center transition-colors duration-200 border border-white/20 relative overflow-hidden" style="background-color: #2563eb;">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-black/30 via-transparent to-white/25 pointer-events-none"></div>
+                            <span class="font-mono font-bold text-white text-xl sm:text-2xl drop-shadow">Nb • 41</span>
+                            <span id="color-name-badge" class="mt-2 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm text-white text-xs font-medium">
+                                Xanh Coban (Cobalt Blue)
+                            </span>
+                        </div>
+
+                        <div class="w-full max-w-md flex justify-between text-xs text-slate-400 font-mono mt-4">
+                            <span>Độ dày màng oxit: <strong id="oxide-thickness" class="text-slate-200">~90 nm</strong></span>
+                            <span>An toàn sinh học: <strong class="text-emerald-400">100%</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Điều khiển và giải thích -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-xs font-mono text-slate-400">
+                                <span>10 V (Vàng đồng)</span>
+                                <span>55 V (Xanh ngọc)</span>
+                                <span>110 V (Xanh lục bảo)</span>
+                            </div>
+                            <input id="voltage-slider" type="range" min="10" max="110" step="5" value="45" class="w-full" aria-label="Điều chỉnh điện áp điện phân">
+                        </div>
+
+                        <!-- Các nút chọn nhanh mốc điện áp -->
+                        <div class="space-y-2">
+                            <span class="text-xs text-slate-400 block">Chọn nhanh mức điện áp tiêu biểu:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" data-volt="15" class="preset-volt px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-amber-300 border border-slate-700 transition">15V • Vàng</button>
+                                <button type="button" data-volt="25" class="preset-volt px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-purple-300 border border-slate-700 transition">25V • Tím</button>
+                                <button type="button" data-volt="45" class="preset-volt px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-blue-300 border border-slate-700 transition">45V • Xanh dương</button>
+                                <button type="button" data-volt="60" class="preset-volt px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-cyan-300 border border-slate-700 transition">60V • Xanh lơ</button>
+                                <button type="button" data-volt="85" class="preset-volt px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-pink-300 border border-slate-700 transition">85V • Hồng tím</button>
+                                <button type="button" data-volt="105" class="preset-volt px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-emerald-300 border border-slate-700 transition">105V • Xanh lục</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white">Nguyên lý vật lý:</strong> Cứ mỗi 1 Volt điện áp tăng thêm sẽ làm lớp oxit <span class="font-mono text-cyan-300">Nb₂O₅</span> dày thêm khoảng <span class="font-mono text-amber-300">2 nanomet</span>. Ánh sáng phản xạ từ bề mặt ngoài của lớp oxit giao thoa với ánh sáng phản xạ từ bề mặt kim loại bên dưới, triệt tiêu một số bước sóng và tạo ra màu sắc vĩnh viễn không bao giờ phai.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ KHÁM PHÁ -->
+        <section id="lich-su" class="space-y-8 scroll-mt-24">
+            <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                    <span class="w-8 h-1 rounded-full bg-amber-400"></span>
+                    Lịch sử Khám phá & Cuộc tranh luận Tên gọi
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                    Hành trình định danh nguyên tố số 41 kéo dài gần 150 năm với hai cái tên song hành: <em class="text-slate-200">Columbium</em> và <em class="text-slate-200">Niobium</em>.
+                </p>
+            </div>
+
+            <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-6 space-y-8 pl-6 sm:pl-10 py-2">
+                <!-- Mốc 1 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-mono text-sm font-bold text-amber-400">Năm 1801</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">Phát hiện đầu tiên</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Charles Hatchett và cái tên "Columbium"</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Nhà hóa học người Anh <strong>Charles Hatchett</strong> đã phân tích một mẫu khoáng vật gửi từ Connecticut (Hoa Kỳ) tới Bảo tàng Anh. Ông phát hiện ra một nguyên tố mới bên trong và đặt tên cho khoáng vật là <em>columbite</em>, còn nguyên tố mới là <strong>Columbium (Cb)</strong> — lấy theo tên <em>Columbia</em>, tên gọi thi ca của nước Mỹ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mốc 2 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1 w-4 h-4 rounded-full bg-purple-400 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-mono text-sm font-bold text-purple-400">Năm 1844</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">Đặt tên Niobium</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Heinrich Rose đặt tên theo thần thoại Hy Lạp</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Sau nhiều thập kỷ nhầm lẫn giữa Columbium và Tantalum (do tính chất hóa học quá giống nhau), nhà hóa học người Đức <strong>Heinrich Rose</strong> đã chứng minh sự tồn tại của hai nguyên tố riêng biệt trong quặng tantalite. Ông đặt tên nguyên tố nhẹ hơn là <strong>Niobium</strong>, theo tên nàng <em>Niobe</em> — con gái của vua Tantalus trong thần thoại Hy Lạp.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mốc 3 -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-mono text-sm font-bold text-cyan-400">Năm 1949 – 1950</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Chuẩn hóa quốc tế</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">IUPAC chính thức thống nhất tên gọi Niobium</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Trong suốt 100 năm, châu Âu sử dụng tên <em>Niobium</em> trong khi Hoa Kỳ vẫn dùng <em>Columbium</em>. Tại hội nghị ở Amsterdam năm 1949, Liên minh Quốc tế về Hóa học Thuần túy và Ứng dụng (<strong>IUPAC</strong>) đã chính thức chọn <strong>Niobium (Nb)</strong> làm tên chuẩn toàn cầu (đổi lại, nguyên tố số 74 được thống nhất gọi là Tungsten thay vì Wolfram).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ỨNG DỤNG THỰC TIỄN (CÓ BỘ LỌC TƯƠNG TÁC) -->
+        <section id="ung-dung" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-8 h-1 rounded-full bg-purple-400"></span>
+                        Ứng dụng Thực tiễn
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                        Gần 90% sản lượng Niobium toàn cầu được dùng trong ngành luyện kim, phần còn lại đóng vai trò cốt lõi trong công nghệ cao và y học.
+                    </p>
+                </div>
+
+                <!-- Nút lọc lĩnh vực -->
+                <div class="flex flex-wrap gap-2" id="app-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition">
+                        Tất cả (5)
+                    </button>
+                    <button type="button" data-filter="industry" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Công nghiệp & Vũ trụ
+                    </button>
+                    <button type="button" data-filter="tech" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Siêu dẫn & Điện tử
+                    </button>
+                    <button type="button" data-filter="medical" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Y tế & Trang sức
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách thẻ ứng dụng -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="apps-grid">
+                <!-- Thẻ 1 -->
+                <article data-category="industry" class="app-card p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 transition flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-300 text-xs font-semibold">Luyện kim • ~88% sản lượng</span>
+                            <span class="font-mono text-xs text-slate-500">HSLA Steel</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Thép hợp kim thấp độ bền cao</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Chỉ cần thêm <strong class="text-cyan-300">0,02% – 0,1%</strong> Niobium vào thép sẽ làm tinh mịn cấu trúc hạt, tăng đáng kể độ bền kéo và độ dẻo dai mà không làm tăng trọng lượng. Thép HSLA chứa Nb được dùng để chế tạo khung ô tô nhẹ tiết kiệm nhiên liệu, cầu treo, nhà chọc trời và đường ống dẫn dầu khí chịu áp lực cao.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                        Ví dụ tiêu biểu: Cầu cạn Millau (Pháp) sử dụng thép gia cường Niobium giúp giảm 60% trọng lượng kết cấu.
+                    </div>
+                </article>
+
+                <!-- Thẻ 2 -->
+                <article data-category="industry" class="app-card p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-amber-500/50 transition flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-300 text-xs font-semibold">Hàng không & Vũ trụ</span>
+                            <span class="font-mono text-xs text-slate-500">Superalloys</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Siêu hợp kim chịu nhiệt</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Các siêu hợp kim nền Niken, Coban và Sắt chứa tới 6,5% Niobium (như hợp kim <strong>Inconel 718</strong>) duy trì độ bền cơ học ở nhiệt độ trên 1.000 °C. Chúng được dùng làm cánh tuabin động cơ phản lực, hệ thống xả tên lửa và loa phụt của tàu vũ trụ Apollo cũng như tên lửa Falcon 9 hiện đại.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                        Hợp kim C-103 (89% Nb, 10% Hf, 1% Ti) là vật liệu chuẩn cho vòi phun tên lửa không gian.
+                    </div>
+                </article>
+
+                <!-- Thẻ 3 -->
+                <article data-category="tech" class="app-card p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-purple-500/50 transition flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-300 text-xs font-semibold">Vật lý & Chẩn đoán hình ảnh</span>
+                            <span class="font-mono text-xs text-slate-500">NbTi / Nb₃Sn</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Nam châm siêu dẫn (MRI & LHC)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Dây hợp kim <strong>Niobium-Titanium (NbTi)</strong> và <strong>Niobium-Thiếc (Nb₃Sn)</strong> được làm lạnh bằng Heli lỏng để tạo ra từ trường cực mạnh mà không tốn điện năng do điện trở bằng không. Đây là trái tim của các máy chụp cộng hưởng từ (MRI) trong bệnh viện và máy gia tốc hạt lớn LHC tại CERN.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                        Máy gia tốc LHC sử dụng hơn 1.200 tấn cáp siêu dẫn hợp kim Niobium-Titanium.
+                    </div>
+                </article>
+
+                <!-- Thẻ 4 -->
+                <article data-category="tech" class="app-card p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-blue-500/50 transition flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-300 text-xs font-semibold">Linh kiện & Quang học</span>
+                            <span class="font-mono text-xs text-slate-500">NbO / LiNbO₃</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Tụ điện & Vật liệu quang điện</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Tụ điện Niobium oxit (<span class="font-mono text-blue-300">NbO</span>) là giải pháp thay thế an toàn và rẻ hơn cho tụ Tantalum trong điện thoại thông minh và máy tính. Ngoài ra, tinh thể <strong>Lithium Niobate (LiNbO₃)</strong> có hiệu ứng áp điện và quang phi tuyến mạnh, dùng trong bộ lọc sóng 5G và cáp quang tốc độ cao.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                        Oxit Niobium cũng được thêm vào thủy tinh quang học để tăng chiết suất, giúp thấu kính máy ảnh mỏng hơn.
+                    </div>
+                </article>
+
+                <!-- Thẻ 5 -->
+                <article data-category="medical" class="app-card p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-pink-500/50 transition flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-pink-500/10 text-pink-300 text-xs font-semibold">Tương thích sinh học</span>
+                            <span class="font-mono text-xs text-slate-500">Biocompatible</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Cấy ghép Y tế & Trang sức nghệ thuật</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Niobium hoàn toàn trơ với dịch cơ thể người và không chứa Niken gây dị ứng. Vì vậy, nó được dùng làm vỏ máy tạo nhịp tim, đinh vít chỉnh hình và khuyên xỏ cơ thể y tế. Kết hợp với công nghệ anodizing đổi màu, Niobium rất được ưa chuộng trong chế tác trang sức cao cấp và tiền xu kỷ niệm.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                        Xưởng đúc tiền Áo nổi tiếng với bộ sưu tập tiền xu Bạc – Niobium đổi màu cực kỳ giá trị.
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. SỰ THẬT THÚ VỊ (FUN FACTS) -->
+        <section id="su-that" class="space-y-8 scroll-mt-24">
+            <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                    <span class="w-8 h-1 rounded-full bg-pink-400"></span>
+                    Những Sự Thật Thú Vị về Niobium
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Những điều ít người biết đằng sau nguyên tố kim loại mang tên nàng công chúa thần thoại Hy Lạp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/40 border border-slate-800 space-y-3">
+                    <div class="text-3xl font-mono font-extrabold text-emerald-400">~88%</div>
+                    <h3 class="text-lg font-bold text-white">Brazil nắm giữ nguồn cung toàn cầu</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Hơn 85–90% sản lượng Niobium trên thế giới đến từ chỉ một quốc gia là <strong>Brazil</strong> (chủ yếu từ mỏ khoáng vật <em>pyrochlore</em> tại Araxá, bang Minas Gerais), phần lớn còn lại đến từ Canada. Điều này khiến Niobium nằm trong danh sách khoáng sản chiến lược trọng yếu của Mỹ và EU.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/40 border border-slate-800 space-y-3">
+                    <div class="text-3xl font-mono font-extrabold text-purple-400">4d⁴ 5s¹</div>
+                    <h3 class="text-lg font-bold text-white">Ngoại lệ cấu hình electron</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Theo quy tắc điền mức năng lượng thông thường, Niobium đáng lẽ phải có cấu hình <span class="font-mono text-slate-400">[Kr] 4d³ 5s²</span>. Tuy nhiên, để đạt trạng thái năng lượng ổn định hơn, một electron từ phân lớp 5s nhảy sang phân lớp 4d, tạo thành cấu hình bất thường <strong class="text-purple-300">[Kr] 4d⁴ 5s¹</strong>.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/40 border border-slate-800 space-y-3">
+                    <div class="text-3xl font-mono font-extrabold text-amber-400">0%</div>
+                    <h3 class="text-lg font-bold text-white">Không tồn tại ở dạng tự do trong tự nhiên</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Dù chiếm khoảng 20 phần triệu (ppm) trong lớp vỏ Trái Đất (phổ biến tương đương Chì và Nito), Niobium không bao giờ xuất hiện ở dạng kim loại nguyên chất ngoài tự nhiên mà luôn kết hợp chặt chẽ với Tantalum trong các khoáng vật như <em>columbite</em> và <em>pyrochlore</em>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-cyan-400">Nb (41)</span>
+                <span>•</span>
+                <span>Tài liệu Khoa học Hóa học & Vật liệu</span>
+            </div>
+            <div>
+                Dữ liệu chuẩn hóa theo IUPAC • Thiết kế trực quan tương tác
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script xử lý tương tác -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Điều khiển menu trên thiết bị di động
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Tự động đóng menu khi nhấp vào liên kết
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Trình mô phỏng đổi màu điện phân Anodizing của Niobium
+            const slider = document.getElementById('voltage-slider');
+            const voltageDisplay = document.getElementById('voltage-display');
+            const niobiumBar = document.getElementById('niobium-bar');
+            const colorNameBadge = document.getElementById('color-name-badge');
+            const oxideThickness = document.getElementById('oxide-thickness');
+            const presetButtons = document.querySelectorAll('.preset-volt');
+
+            // Bảng tra cứu màu giao thoa thực tế của Niobium theo mức điện áp (Volt)
+            const anodizingSpectrum = [
+                { maxVolt: 12, hex: '#94a3b8', name: 'Xám Bạc Tự Nhiên (Natural Silver)' },
+                { maxVolt: 18, hex: '#d97706', name: 'Vàng Đồng Ấm (Warm Bronze Gold)' },
+                { maxVolt: 22, hex: '#b45309', name: 'Nâu Hổ Phách (Amber Brown)' },
+                { maxVolt: 28, hex: '#7e22ce', name: 'Tím Hoàng Gia (Royal Purple)' },
+                { maxVolt: 35, hex: '#4338ca', name: 'Xanh Chàm Sâu (Deep Indigo)' },
+                { maxVolt: 48, hex: '#2563eb', name: 'Xanh Coban (Cobalt Blue)' },
+                { maxVolt: 58, hex: '#0284c7', name: 'Xanh Da Trời (Sky Blue)' },
+                { maxVolt: 68, hex: '#06b6d4', name: 'Xanh Ngọc Lam (Ice Cyan)' },
+                { maxVolt: 78, hex: '#84cc16', name: 'Vàng Chanh Ánh Kim (Lime Gold)' },
+                { maxVolt: 90, hex: '#db2777', name: 'Hồng Cánh Sen (Magenta Rose)' },
+                { maxVolt: 100, hex: '#0d9488', name: 'Xanh Mòng Két (Teal Green)' },
+                { maxVolt: 110, hex: '#10b981', name: 'Xanh Lục Bảo (Emerald Green)' }
+            ];
+
+            function updateAnodizingColor(voltage) {
+                const v = parseInt(voltage, 10);
+                voltageDisplay.textContent = `${v} V`;
+                // Độ dày màng oxit Nb2O5 tỷ lệ thuận ~2 nm / Volt
+                oxideThickness.textContent = `~${v * 2} nm`;
+
+                const matched = anodizingSpectrum.find(item => v <= item.maxVolt) || anodizingSpectrum[anodizingSpectrum.length - 1];
+                niobiumBar.style.backgroundColor = matched.hex;
+                colorNameBadge.textContent = matched.name;
+            }
+
+            if (slider) {
+                slider.addEventListener('input', (e) => {
+                    updateAnodizingColor(e.target.value);
+                });
+
+                presetButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetVolt = btn.getAttribute('data-volt');
+                        slider.value = targetVolt;
+                        updateAnodizingColor(targetVolt);
+                    });
+                });
+
+                // Khởi tạo giá trị mặc định ban đầu
+                updateAnodizingColor(slider.value);
+            }
+
+            // 3. Bộ lọc các thẻ ứng dụng thực tiễn
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const appCards = document.querySelectorAll('.app-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Cập nhật trạng thái nút đang chọn
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-cyan-500', 'text-slate-950');
+                        b.classList.add('bg-slate-800', 'text-slate-300');
+                    });
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+                    btn.classList.add('bg-cyan-500', 'text-slate-950');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    appCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. Mô hình nguyên tử Niobium (Nb - Z = 41) tương tác 3D / 2D trên HTML5 Canvas
+            const atomCanvas = document.getElementById('atom-canvas');
+            if (atomCanvas) {
+                const ctx = atomCanvas.getContext('2d');
+                const btnMode3d = document.getElementById('btn-mode-3d');
+                const btnMode2d = document.getElementById('btn-mode-2d');
+                const btnTogglePlay = document.getElementById('btn-toggle-play');
+                const playIcon = document.getElementById('play-icon');
+                const playText = document.getElementById('play-text');
+                const btnResetView = document.getElementById('btn-reset-view');
+                const btnZoomIn = document.getElementById('btn-zoom-in');
+                const btnZoomOut = document.getElementById('btn-zoom-out');
+                const viewBadge = document.getElementById('view-badge');
+                const shellItems = document.querySelectorAll('.shell-item');
+                const btnAllShells = document.getElementById('btn-all-shells');
+                const shellDetailBox = document.getElementById('shell-detail-box');
+
+                // Dữ liệu 5 lớp vỏ electron của Niobium: 2, 8, 18, 12, 1
+                const shellsConfig = [
+                    {
+                        name: 'K (n = 1)',
+                        count: 2,
+                        radius: 44,
+                        speed: 0.028,
+                        color: '#22d3ee',
+                        tiltX: 0.45,
+                        tiltZ: 0.2,
+                        desc: 'Lớp K nằm gần hạt nhân nhất, bão hòa với 2 electron ở phân lớp 1s², chịu lực hút tĩnh điện mạnh nhất.'
+                    },
+                    {
+                        name: 'L (n = 2)',
+                        count: 8,
+                        radius: 74,
+                        speed: -0.021,
+                        color: '#38bdf8',
+                        tiltX: -0.55,
+                        tiltZ: 0.65,
+                        desc: 'Lớp L bão hòa với 8 electron (2s² 2p⁶), tạo lớp khiên điện tử bên trong ổn định.'
+                    },
+                    {
+                        name: 'M (n = 3)',
+                        count: 18,
+                        radius: 108,
+                        speed: 0.015,
+                        color: '#c084fc',
+                        tiltX: 0.72,
+                        tiltZ: -0.45,
+                        desc: 'Lớp M chứa tối đa 18 electron (3s² 3p⁶ 3d¹⁰), lấp đầy hoàn toàn phân lớp 3d.'
+                    },
+                    {
+                        name: 'N (n = 4)',
+                        count: 12,
+                        radius: 142,
+                        speed: -0.011,
+                        color: '#f472b6',
+                        tiltX: -0.4,
+                        tiltZ: -0.78,
+                        desc: 'Lớp N có 12 electron (4s² 4p⁶ 4d⁴). Bốn electron ở phân lớp 4d⁴ tham gia trực tiếp tạo nên các trạng thái oxy hóa từ +2 đến +5.'
+                    },
+                    {
+                        name: 'O (n = 5)',
+                        count: 1,
+                        radius: 174,
+                        speed: 0.0085,
+                        color: '#fbbf24',
+                        tiltX: 0.25,
+                        tiltZ: 0.35,
+                        desc: 'Lớp O ngoài cùng chỉ có 1 electron (5s¹) do hiện tượng nhảy mức năng lượng để ổn định bán bão hòa phân lớp 4d.'
+                    }
+                ];
+
+                // Tạo cụm hạt nhân 3D gồm 41 Proton (đỏ hồng) và 52 Neutron (xanh tím)
+                const nucleons = [];
+                const totalNucleons = 93;
+                for (let i = 0; i < totalNucleons; i++) {
+                    // Phân bố đều trên các lớp cầu Fibonacci bên trong hạt nhân
+                    const phi = Math.acos(1 - 2 * (i + 0.5) / totalNucleons);
+                    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                    const layerRadius = 5 + (i % 4) * 3.8;
+                    nucleons.push({
+                        x: layerRadius * Math.sin(phi) * Math.cos(theta),
+                        y: layerRadius * Math.sin(phi) * Math.sin(theta),
+                        z: layerRadius * Math.cos(phi),
+                        isProton: i < 41
+                    });
+                }
+
+                // Trạng thái tương tác
+                let is3D = true;
+                let isPlaying = true;
+                let selectedShell = null; // null = hiển thị tất cả
+                let rotX = 0.28;
+                let rotY = -0.35;
+                let zoom = 1.0;
+                let isDragging = false;
+                let lastPointerX = 0;
+                let lastPointerY = 0;
+                let timeAngle = 0;
+
+                // Điều chỉnh kích thước Canvas sắc nét theo màn hình Retina/HiDPI
+                function resizeAtomCanvas() {
+                    const rect = atomCanvas.parentElement.getBoundingClientRect();
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    atomCanvas.width = rect.width * dpr;
+                    atomCanvas.height = rect.height * dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+
+                window.addEventListener('resize', resizeAtomCanvas);
+                resizeAtomCanvas();
+
+                // Hàm xoay điểm 3D theo góc nhìn camera (rotX, rotY)
+                function project3D(x, y, z, centerX, centerY, baseScale) {
+                    // Xoay quanh trục Y
+                    const cosY = Math.cos(rotY);
+                    const sinY = Math.sin(rotY);
+                    const x1 = x * cosY - z * sinY;
+                    const z1 = z * cosY + x * sinY;
+
+                    // Xoay quanh trục X
+                    const cosX = Math.cos(rotX);
+                    const sinX = Math.sin(rotX);
+                    const y2 = y * cosX - z1 * sinX;
+                    const z2 = z1 * cosX + y * sinX;
+
+                    // Phép chiếu phối cảnh nhẹ
+                    const fov = 650;
+                    const perspective = fov / (fov + z2);
+                    return {
+                        px: centerX + x1 * baseScale * perspective,
+                        py: centerY + y2 * baseScale * perspective,
+                        pz: z2,
+                        scale: perspective * baseScale
+                    };
+                }
+
+                // Tính tọa độ 3D của một điểm trên quỹ đạo nghiêng của lớp vỏ
+                function getOrbitPoint3D(radius, angle, tiltX, tiltZ) {
+                    let x = Math.cos(angle) * radius;
+                    let y = 0;
+                    let z = Math.sin(angle) * radius;
+
+                    // Nghiêng quanh trục X
+                    const cX = Math.cos(tiltX);
+                    const sX = Math.sin(tiltX);
+                    const y1 = y * cX - z * sX;
+                    const z1 = z * cX + y * sX;
+
+                    // Nghiêng quanh trục Z
+                    const cZ = Math.cos(tiltZ);
+                    const sZ = Math.sin(tiltZ);
+                    const x2 = x * cZ - y1 * sZ;
+                    const y2 = y1 * cZ + x * sZ;
+
+                    return { x: x2, y: y2, z: z1 };
+                }
+
+                // Vòng lặp vẽ mô hình nguyên tử
+                function renderAtom() {
+                    const width = atomCanvas.clientWidth;
+                    const height = atomCanvas.clientHeight;
+                    const centerX = width / 2;
+                    const centerY = height / 2;
+                    const minDim = Math.min(width, height);
+                    const baseScale = (minDim / 410) * zoom;
+
+                    ctx.clearRect(0, 0, width, height);
+
+                    // Vẽ hào quang nền phía sau hạt nhân
+                    const glowGrad = ctx.createRadialGradient(centerX, centerY, 4, centerX, centerY, 90 * baseScale);
+                    glowGrad.addColorStop(0, 'rgba(244, 63, 94, 0.22)');
+                    glowGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.08)');
+                    glowGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+                    ctx.fillStyle = glowGrad;
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, 90 * baseScale, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (isPlaying) {
+                        timeAngle += 1;
+                    }
+
+                    // Danh sách đối tượng cần sắp xếp theo chiều sâu Z (Painter's algorithm)
+                    const renderQueue = [];
+
+                    // 1. Đưa các hạt nucleon (Proton & Neutron) vào hàng đợi vẽ
+                    nucleons.forEach(n => {
+                        const pos = is3D
+                            ? project3D(n.x, n.y, n.z, centerX, centerY, baseScale)
+                            : { px: centerX + n.x * baseScale * 0.9, py: centerY + n.y * baseScale * 0.9, pz: n.z, scale: baseScale };
+
+                        renderQueue.push({
+                            type: 'nucleon',
+                            pz: pos.pz,
+                            px: pos.px,
+                            py: pos.py,
+                            radius: Math.max(2.4, 3.6 * pos.scale),
+                            isProton: n.isProton
+                        });
+                    });
+
+                    // 2. Vẽ các vòng quỹ đạo và đưa electron vào hàng đợi vẽ
+                    shellsConfig.forEach((shell, sIdx) => {
+                        const isDimmed = selectedShell !== null && selectedShell !== sIdx;
+                        const isHighlighted = selectedShell === sIdx;
+
+                        // Vẽ đường quỹ đạo
+                        ctx.save();
+                        ctx.beginPath();
+                        const segments = 96;
+                        for (let i = 0; i <= segments; i++) {
+                            const theta = (i / segments) * Math.PI * 2;
+                            let pt;
+                            if (is3D) {
+                                const p3 = getOrbitPoint3D(shell.radius, theta, shell.tiltX, shell.tiltZ);
+                                pt = project3D(p3.x, p3.y, p3.z, centerX, centerY, baseScale);
+                            } else {
+                                pt = {
+                                    px: centerX + Math.cos(theta) * shell.radius * baseScale,
+                                    py: centerY + Math.sin(theta) * shell.radius * baseScale
+                                };
+                            }
+                            if (i === 0) ctx.moveTo(pt.px, pt.py);
+                            else ctx.lineTo(pt.px, pt.py);
+                        }
+                        ctx.strokeStyle = shell.color;
+                        ctx.globalAlpha = isDimmed ? 0.14 : (isHighlighted ? 0.85 : 0.35);
+                        ctx.lineWidth = isHighlighted ? 2.2 : 1.2;
+                        ctx.stroke();
+                        ctx.restore();
+
+                        // Hiển thị nhãn lớp K, L, M, N, O ở chế độ 2D
+                        if (!is3D) {
+                            ctx.save();
+                            ctx.font = '600 11px "JetBrains Mono", monospace';
+                            ctx.fillStyle = shell.color;
+                            ctx.globalAlpha = isDimmed ? 0.25 : 0.9;
+                            ctx.fillText(shell.name.split(' ')[0], centerX - 4, centerY - shell.radius * baseScale - 5);
+                            ctx.restore();
+                        }
+
+                        // Tính vị trí từng electron trên quỹ đạo
+                        for (let e = 0; e < shell.count; e++) {
+                            const baseTheta = (e / shell.count) * Math.PI * 2;
+                            const currentTheta = baseTheta + timeAngle * shell.speed;
+
+                            let pos;
+                            if (is3D) {
+                                const p3 = getOrbitPoint3D(shell.radius, currentTheta, shell.tiltX, shell.tiltZ);
+                                pos = project3D(p3.x, p3.y, p3.z, centerX, centerY, baseScale);
+                            } else {
+                                pos = {
+                                    px: centerX + Math.cos(currentTheta) * shell.radius * baseScale,
+                                    py: centerY + Math.sin(currentTheta) * shell.radius * baseScale,
+                                    pz: 10,
+                                    scale: baseScale
+                                };
+                            }
+
+                            renderQueue.push({
+                                type: 'electron',
+                                pz: pos.pz,
+                                px: pos.px,
+                                py: pos.py,
+                                radius: Math.max(2.6, (isHighlighted ? 4.8 : 3.8) * pos.scale),
+                                color: shell.color,
+                                isDimmed,
+                                isHighlighted
+                            });
+                        }
+                    });
+
+                    // Sắp xếp từ xa đến gần camera để hiển thị chiều sâu 3D chính xác
+                    renderQueue.sort((a, b) => b.pz - a.pz);
+
+                    // Vẽ từng hạt lên Canvas
+                    renderQueue.forEach(item => {
+                        ctx.save();
+                        if (item.type === 'nucleon') {
+                            ctx.beginPath();
+                            ctx.arc(item.px, item.py, item.radius, 0, Math.PI * 2);
+                            ctx.fillStyle = item.isProton ? '#f43f5e' : '#818cf8';
+                            ctx.fill();
+                            ctx.strokeStyle = 'rgba(15, 23, 42, 0.65)';
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        } else {
+                            ctx.globalAlpha = item.isDimmed ? 0.2 : 1;
+                            // Quầng sáng quanh electron
+                            ctx.shadowColor = item.color;
+                            ctx.shadowBlur = item.isHighlighted ? 14 : 8;
+                            ctx.beginPath();
+                            ctx.arc(item.px, item.py, item.radius, 0, Math.PI * 2);
+                            ctx.fillStyle = item.color;
+                            ctx.fill();
+
+                            // Tâm trắng sáng của electron
+                            ctx.beginPath();
+                            ctx.arc(item.px, item.py, item.radius * 0.45, 0, Math.PI * 2);
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fill();
+                        }
+                        ctx.restore();
+                    });
+
+                    requestAnimationFrame(renderAtom);
+                }
+
+                // Bắt đầu vòng lặp vẽ
+                requestAnimationFrame(renderAtom);
+
+                // Sự kiện kéo chuột & cảm ứng để xoay góc nhìn 3D
+                atomCanvas.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    lastPointerX = e.clientX;
+                    lastPointerY = e.clientY;
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging || !is3D) return;
+                    const dx = e.clientX - lastPointerX;
+                    const dy = e.clientY - lastPointerY;
+                    rotY += dx * 0.008;
+                    rotX += dy * 0.008;
+                    rotX = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, rotX));
+                    lastPointerX = e.clientX;
+                    lastPointerY = e.clientY;
+                });
+
+                window.addEventListener('mouseup', () => {
+                    isDragging = false;
+                });
+
+                // Hỗ trợ cảm ứng trên điện thoại / máy tính bảng
+                atomCanvas.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        isDragging = true;
+                        lastPointerX = e.touches[0].clientX;
+                        lastPointerY = e.touches[0].clientY;
+                    }
+                }, { passive: true });
+
+                atomCanvas.addEventListener('touchmove', (e) => {
+                    if (!isDragging || !is3D || e.touches.length !== 1) return;
+                    const dx = e.touches[0].clientX - lastPointerX;
+                    const dy = e.touches[0].clientY - lastPointerY;
+                    rotY += dx * 0.009;
+                    rotX += dy * 0.009;
+                    rotX = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, rotX));
+                    lastPointerX = e.touches[0].clientX;
+                    lastPointerY = e.touches[0].clientY;
+                }, { passive: true });
+
+                atomCanvas.addEventListener('touchend', () => {
+                    isDragging = false;
+                });
+
+                // Hỗ trợ cuộn chuột để phóng to / thu nhỏ
+                atomCanvas.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const delta = e.deltaY > 0 ? -0.08 : 0.08;
+                    zoom = Math.max(0.65, Math.min(1.85, zoom + delta));
+                }, { passive: false });
+
+                // Nút phóng to / thu nhỏ
+                btnZoomIn.addEventListener('click', () => {
+                    zoom = Math.min(1.85, zoom + 0.15);
+                });
+                btnZoomOut.addEventListener('click', () => {
+                    zoom = Math.max(0.65, zoom - 0.15);
+                });
+
+                // Chuyển đổi chế độ 3D / 2D
+                btnMode3d.addEventListener('click', () => {
+                    is3D = true;
+                    btnMode3d.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition';
+                    btnMode2d.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+                    viewBadge.textContent = 'Chế độ 3D • Kéo để xoay';
+                });
+
+                btnMode2d.addEventListener('click', () => {
+                    is3D = false;
+                    btnMode2d.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition';
+                    btnMode3d.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+                    viewBadge.textContent = 'Sơ đồ Bohr 2D • Mặt phẳng';
+                });
+
+                // Nút tạm dừng / tiếp tục chuyển động
+                btnTogglePlay.addEventListener('click', () => {
+                    isPlaying = !isPlaying;
+                    playIcon.textContent = isPlaying ? '⏸' : '▶';
+                    playText.textContent = isPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                });
+
+                // Nút đặt lại góc nhìn và lớp vỏ
+                btnResetView.addEventListener('click', () => {
+                    rotX = 0.28;
+                    rotY = -0.35;
+                    zoom = 1.0;
+                    clearShellSelection();
+                });
+
+                // Xử lý chọn từng lớp vỏ K, L, M, N, O
+                function clearShellSelection() {
+                    selectedShell = null;
+                    shellItems.forEach(item => {
+                        item.classList.remove('border-cyan-400', 'bg-slate-800/90');
+                        item.classList.add('border-slate-800', 'bg-slate-950/90');
+                    });
+                    shellDetailBox.innerHTML = 'Nhấp vào từng lớp vỏ <strong class="text-white">K, L, M, N, O</strong> ở trên để làm nổi bật quỹ đạo chuyển động của các electron thuộc lớp đó.';
+                }
+
+                shellItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        const idx = parseInt(item.getAttribute('data-shell'), 10);
+                        if (selectedShell === idx) {
+                            clearShellSelection();
+                            return;
+                        }
+                        selectedShell = idx;
+                        shellItems.forEach(el => {
+                            el.classList.remove('border-cyan-400', 'bg-slate-800/90');
+                            el.classList.add('border-slate-800', 'bg-slate-950/90');
+                        });
+                        item.classList.remove('border-slate-800', 'bg-slate-950/90');
+                        item.classList.add('border-cyan-400', 'bg-slate-800/90');
+
+                        const info = shellsConfig[idx];
+                        shellDetailBox.innerHTML = `<strong class="text-cyan-300">Lớp ${info.name}:</strong> ${info.desc}`;
+                    });
+                });
+
+                btnAllShells.addEventListener('click', clearShellSelection);
+            }
+        });
+    </script>
+</body>
+</html>
